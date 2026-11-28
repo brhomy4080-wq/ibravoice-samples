@@ -1061,6 +1061,53 @@
     });
   }
 
+  /* ---------- SEO: بيانات منظّمة + نص بديل للصور ---------- */
+  function seoBoost() {
+    var CDN = 'https://cdn.jsdelivr.net/gh/brhomy4080-wq/ibravoice-samples@82d14154bfb6826e314087c56a883f06c859ac1a/img/';
+    if (location.pathname === '/' && !$('#ib-ld')) {
+      var ld = {
+        '@context': 'https://schema.org',
+        '@graph': [{
+          '@type': 'ProfessionalService', '@id': 'https://ibravoice.com/#service',
+          name: 'إبراهيم اليوسف | معلق صوتي', alternateName: ['ibravoice', 'إبراهيم اليوسف معلق صوتي سعودي'],
+          description: 'معلق صوتي سعودي: تعليق صوتي (فويس أوفر) للإعلانات والوثائقيات والرد الآلي والمحتوى التعليمي من استوديو احترافي.',
+          url: 'https://ibravoice.com/', image: CDN + 'share.jpg', logo: CDN + 'icon512.png',
+          telephone: '+966545057115', priceRange: '190 - 1490 SAR', currenciesAccepted: 'SAR',
+          areaServed: { '@type': 'Country', name: 'المملكة العربية السعودية' },
+          address: { '@type': 'PostalAddress', addressLocality: 'الرياض', addressCountry: 'SA' },
+          knowsLanguage: ['ar'],
+          founder: { '@type': 'Person', name: 'إبراهيم اليوسف', jobTitle: 'معلق صوتي' },
+          sameAs: ['https://www.tiktok.com/@ibralyousef', 'https://www.instagram.com/ibralyousef', 'https://x.com/ibralyousef'],
+          hasOfferCatalog: { '@type': 'OfferCatalog', name: 'خدمات التعليق الصوتي', itemListElement: [
+            { '@type': 'Offer', price: '190', priceCurrency: 'SAR', url: 'https://ibravoice.com/products/VO', itemOffered: { '@type': 'Service', name: 'تعليق صوتي احترافي' } },
+            { '@type': 'Offer', price: '1490', priceCurrency: 'SAR', url: 'https://ibravoice.com/products/vopack', itemOffered: { '@type': 'Service', name: 'باقة 5 مقاطع تعليق صوتي' } }
+          ] }
+        }, {
+          '@type': 'WebSite', '@id': 'https://ibravoice.com/#website', url: 'https://ibravoice.com/',
+          name: 'إبراهيم اليوسف | معلق صوتي', inLanguage: 'ar', publisher: { '@id': 'https://ibravoice.com/#service' }
+        }]
+      };
+      var sc = document.createElement('script');
+      sc.type = 'application/ld+json'; sc.id = 'ib-ld'; sc.textContent = JSON.stringify(ld);
+      document.head.appendChild(sc);
+    }
+    var title = (($('h1') || {}).textContent || '').trim();
+    var pay = { mada: 'مدى', visa: 'فيزا', master: 'ماستركارد', apple: 'أبل باي', tamara: 'تمارا', tabby: 'تابي', emkan: 'إمكان', stc: 'STC Pay', bank: 'تحويل بنكي' };
+    $$('img').forEach(function (im) {
+      if (im.getAttribute('alt')) return;
+      var src = (im.currentSrc || im.src || '').toLowerCase(), alt = '';
+      for (var k in pay) { if (src.indexOf(k) > -1) { alt = 'الدفع عبر ' + pay[k]; break; } }
+      if (!alt && src.indexOf('/reels/') > -1) alt = 'مقطع لإبراهيم اليوسف، معلق صوتي، على تيك توك';
+      if (!alt) {
+        var card = im.closest('[class*="product"], .ib-tile, .ib-plan');
+        var t = card && $('h2, h3, .product-title', card);
+        alt = (t && t.textContent.trim()) || title || 'إبراهيم اليوسف';
+        if (alt.indexOf('معلق') < 0) alt += ' - معلق صوتي إبراهيم اليوسف';
+      }
+      im.alt = alt.slice(0, 120);
+    });
+  }
+
   /* ---------- زر واتساب عائم ---------- */
   function floatWA() {
     if ($('.ib-wa-float')) return;
@@ -1086,5 +1133,6 @@
     var tm = null;
     try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(function () { try { fixCards(); cardTiles(); decorateMenu(); } catch (e) {} }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
     try { floatWA(); } catch (e) { console.warn('ib wa', e); }
+    try { seoBoost(); setTimeout(seoBoost, 2500); } catch (e) { console.warn('ib seo', e); }
   });
 })();
