@@ -682,7 +682,7 @@
     return '<section class="ib-hero ib-hero--a" data-ib-card>' + bg + '<div class="ib-wrap ib-hero__in">' +
       '<div class="ib-badge-live"><span class="ib-dot"></span>' + odo(1000) + '<span>مشروع صوتي سلّمته</span></div>' +
       '<h1><span class="ib-sw">صوت</span> يوصّل فكرتك<br><em>من أول كلمة.</em></h1>' +
-      '<p class="ib-lead">إعلانات، وثائقيات، رد آلي، وهوية صوتية — من استوديو احترافي.</p>' +
+      '<p class="ib-lead">معلق صوتي سعودي للإعلانات والوثائقيات والرد الآلي — من استوديو احترافي.</p>' +
       '<div class="ib-actions ib-actions--center">' + order + playPill('اسمع صوتي') + '</div>' +
     '</div></section>';
   }
@@ -1091,7 +1091,7 @@
       sc.type = 'application/ld+json'; sc.id = 'ib-ld'; sc.textContent = JSON.stringify(ld);
       document.head.appendChild(sc);
     }
-    var title = (($('h1') || {}).textContent || '').trim();
+    var title = location.pathname === '/' ? 'إبراهيم اليوسف، معلق صوتي سعودي' : (($('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim();
     var pay = { mada: 'مدى', visa: 'فيزا', master: 'ماستركارد', apple: 'أبل باي', tamara: 'تمارا', tabby: 'تابي', emkan: 'إمكان', stc: 'STC Pay', bank: 'تحويل بنكي' };
     $$('img').forEach(function (im) {
       if (im.getAttribute('alt')) return;
